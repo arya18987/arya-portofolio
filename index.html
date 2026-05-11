@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Arya Adani Sumarna | Portfolio Profesional</title>
+  <!-- Google Fonts & Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.2s ease;
+      line-height: 1.5;
+    }
+
+    /* CSS VARIABLES - LIGHT MODE */
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --accent-glow: rgba(59, 130, 246, 0.2);
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+      --skill-bar-bg: #e2e8f0;
+      --skill-fill: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    }
+
+    /* DARK MODE */
+    body.dark {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --bg-code: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-dark: #3b82f6;
+      --border: #334155;
+      --skill-bar-bg: #334155;
+      --skill-fill: linear-gradient(90deg, #60a5fa, #a78bfa);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(15, 23, 42, 0.8);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    body.dark .navbar {
+      background: rgba(15, 23, 42, 0.9);
+    }
+    body:not(.dark) .navbar {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, var(--accent), #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-switch {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 8px 18px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 70px 0 50px;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 50px;
+      justify-content: center;
+    }
+
+    .avatar-frame {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .profile-photo {
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .profile-photo:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+    }
+
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(96, 165, 250, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
+    }
+    .avatar-frame::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      animation: glowPulse 2s infinite;
+      pointer-events: none;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(to right, var(--accent), #c084fc);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hero-tag {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 12px 0 16px;
+    }
+
+    .hero-description {
+      max-width: 520px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    /* Button group untuk sosial media */
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-social {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      transition: 0.25s;
+    }
+
+    .btn-social:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* SECTION */
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 65px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* SKILL BARS */
+    .skills-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .skill-item {
+      width: 100%;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .skill-name i {
+      margin-right: 8px;
+      color: var(--accent);
+    }
+
+    .skill-track {
+      background: var(--skill-bar-bg);
+      height: 10px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      width: 0%;
+      background: var(--skill-fill);
+      border-radius: 20px;
+      transition: width 1s ease-out;
+    }
+
+    /* PROJECT CARDS GRID */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .tech {
+      background: var(--bg-code);
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card-link {
+      text-decoration: none;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap 0.2s;
+      margin-top: auto;
+    }
+
+    .card-link:hover {
+      gap: 12px;
+    }
+
+    .loading-state, .empty-state {
+      text-align: center;
+      padding: 50px;
+      color: var(--text-secondary);
+      grid-column: 1 / -1;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--bg-secondary);
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 20px;
+    }
+
+    .social-links a {
+      color: var(--text-secondary);
+      font-size: 1.4rem;
+      transition: 0.2s;
+    }
+
+    .social-links a:hover {
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+        text-align: center;
+      }
+      .hero-grid {
+        gap: 30px;
+        text-align: center;
+      }
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+      .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .section-title {
+        display: block;
+        text-align: center;
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-photo {
+        width: 140px;
+        height: 140px;
+      }
+      .hero-content h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* FADE UP ANIMATION */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">Arya.dev</div>
+    <div class="nav-links">
+      <a href="#home">Beranda</a>
+      <a href="#skills">Skill</a>
+      <a href="#projects">Proyek</a>
+      <button class="theme-switch" id="darkToggleBtn">
+        <i class="fas fa-moon"></i> <span id="modeLabel">Dark</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO SECTION dengan FOTO PROFIL ASLI -->
+  <section id="home">
+    <div class="container hero">
+      <div class="hero-grid">
+        <div class="avatar-frame">
+          <!-- FOTO PROFIL ASLI DARI LINK ANDA -->
+          <img class="profile-photo" 
+               src="https://i.ibb.co.com/mrgNXtrg/Whats-App-Image-2026-03-18-at-13-59-09.jpg" 
+               alt="Arya Adani Sumarna - Foto Profil">
+        </div>
+        <div class="hero-content">
+          <h1>Arya Adani Sumarna</h1>
+          <div class="hero-tag">Frontend Developer & UI/UX Enthusiast</div>
+          <div class="hero-description">
+            Membangun pengalaman digital modern dengan kode yang efisien dan desain yang responsif. 
+            Terbuka untuk kolaborasi dan proyek menarik.
+          </div>
+          <div class="btn-group">
+            <a href="https://github.com/arya18987" target="_blank" class="btn-social">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/arya-adani-6255683b8" target="_blank" class="btn-social">
+              <i class="fab fa-linkedin-in"></i> LinkedIn
+            </a>
+            <a href="https://x.com/adani95372" target="_blank" class="btn-social">
+              <i class="fab fa-twitter"></i> Twitter
+            </a>
+            <a href="mailto:aryaadani64@gmail.com" class="btn-social">
+              <i class="fas fa-envelope"></i> Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Keahlian Teknis</h2>
+      </div>
+      <div class="skills-wrapper">
+        <div class="skill-item fade-up">
+          <div class="skill-meta"><span class="skill-name"><i class="fab fa-react"></i> React.js</span><span>85%</span></div>
+          <div class="skill-track"><div class="skill-progress" data-target="85"></div></div>
+        </div>
+        <div class="skill-item fade-up">
+          <div class="skill-meta"><span class="skill-name"><i class="fab fa-js"></i> JavaScript</span><span>90%</span></div>
+          <div class="skill-track"><div class="skill-progress" data-target="90"></div></div>
+        </div>
+        <div class="skill-item fade-up">
+          <div class="skill-meta"><span class="skill-name"><i class="fab fa-html5"></i> HTML5 & CSS3</span><span>92%</span></div>
+          <div class="skill-track"><div class="skill-progress" data-target="92"></div></div>
+        </div>
+        <div class="skill-item fade-up">
+          <div class="skill-meta"><span class="skill-name"><i class="fab fa-node"></i> Node.js</span><span>78%</span></div>
+          <div class="skill-track"><div class="skill-progress" data-target="78"></div></div>
+        </div>
+        <div class="skill-item fade-up">
+          <div class="skill-meta"><span class="skill-name"><i class="fab fa-git-alt"></i> Git & GitHub</span><span>88%</span></div>
+          <div class="skill-track"><div class="skill-progress" data-target="88"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION - GITHUB REPOS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Proyek GitHub</h2>
+        <p style="margin-top: 12px; color: var(--text-secondary);">Repository publik terbaru dari akun github.com/arya18987</p>
+      </div>
+      <div class="projects-grid" id="github-projects-container">
+        <div class="loading-state">
+          <i class="fab fa-github fa-spin" style="font-size: 2rem;"></i>
+          <p style="margin-top: 12px;">Memuat proyek dari GitHub...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="social-links">
+      <a href="https://github.com/arya18987" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/arya-adani-6255683b8" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://x.com/adani95372" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="mailto:aryaadani64@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+    </div>
+    <p>© 2026 Arya Adani Sumarna — Dibangun dengan <i class="fas fa-heart" style="color: var(--accent);"></i> untuk pengalaman modern</p>
+    <p style="margin-top: 10px; font-size: 0.85rem;">
+      <i class="fab fa-github"></i> github.com/arya18987 &nbsp;|&nbsp;
+      <i class="fab fa-linkedin-in"></i> linkedin.com/in/arya-adani-6255683b8 &nbsp;|&nbsp;
+      <i class="fas fa-envelope"></i> aryaadani64@gmail.com
+    </p>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // ========== GITHUB USERNAME ==========
+    const GITHUB_USERNAME = 'arya18987';
+    const REPO_LIMIT = 6;
+
+    // ========== DARK MODE ==========
+    const toggleBtn = document.getElementById('darkToggleBtn');
+    
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.body.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        if (toggleBtn) {
+          toggleBtn.innerHTML = '<i class="fas fa-sun"></i> <span id="modeLabel">Light</span>';
+        }
+      } else {
+        document.body.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        if (toggleBtn) {
+          toggleBtn.innerHTML = '<i class="fas fa-moon"></i> <span id="modeLabel">Dark</span>';
+        }
+      }
+    }
+    
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark') {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+    
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const isDark = document.body.classList.contains('dark');
+        applyTheme(!isDark);
+      });
+    }
+
+    // ========== SKILL BAR ANIMATION ==========
+    const skillBars = document.querySelectorAll('.skill-progress');
+    skillBars.forEach(bar => { bar.style.width = '0%'; });
+    
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bar = entry.target;
+          const target = bar.getAttribute('data-target');
+          if (target && !bar.classList.contains('animated')) {
+            bar.style.width = target + '%';
+            bar.classList.add('animated');
+          }
+          skillObserver.unobserve(bar);
+        }
+      });
+    }, { threshold: 0.4 });
+    
+    skillBars.forEach(bar => skillObserver.observe(bar));
+
+    // ========== FADE-UP OBSERVER ==========
+    const fadeItems = document.querySelectorAll('.fade-up');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    fadeItems.forEach(el => fadeObserver.observe(el));
+
+    // ========== FETCH GITHUB REPOSITORIES ==========
+    const container = document.getElementById('github-projects-container');
+    
+    async function fetchGitHubRepos() {
+      if (!container) return;
+      
+      try {
+        const url = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=${REPO_LIMIT}&type=public`;
+        const response = await fetch(url);
+        
+        if (!response.ok) {
+          if (response.status === 404) {
+            throw new Error(`Username "${GITHUB_USERNAME}" tidak ditemukan di GitHub`);
+          }
+          throw new Error(`Gagal memuat data (${response.status})`);
+        }
+        
+        const repos = await response.json();
+        
+        if (!repos || repos.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-folder-open" style="font-size: 2.5rem; margin-bottom: 16px; display: block;"></i>
+              <p>Belum ada repository publik.</p>
+              <p style="margin-top: 8px;">Kunjungi <a href="https://github.com/${GITHUB_USERNAME}" target="_blank" style="color: var(--accent);">github.com/${GITHUB_USERNAME}</a> untuk melihat profil.</p>
+            </div>
+          `;
+          return;
+        }
+        
+        container.innerHTML = '';
+        
+        repos.forEach(repo => {
+          const card = document.createElement('div');
+          card.className = 'card fade-up';
+          
+          let repoName = repo.name.replace(/[-_]/g, ' ');
+          repoName = repoName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+          if (repoName.length > 35) repoName = repoName.substring(0, 32) + '...';
+          
+          let description = repo.description;
+          if (!description) {
+            description = '✨ Repository ini belum memiliki deskripsi. Klik link untuk melihat detail.';
+          } else if (description.length > 110) {
+            description = description.substring(0, 107) + '...';
+          }
+          
+          const languageHTML = repo.language ? `<span class="tech"><i class="fas fa-code"></i> ${repo.language}</span>` : '';
+          
+          card.innerHTML = `
+            <div class="card-icon">
+              <i class="fab fa-github"></i>
+            </div>
+            <h3>${escapeHtml(repoName)}</h3>
+            <p>${escapeHtml(description)}</p>
+            <div class="tech-stack">
+              <span class="tech"><i class="fas fa-star"></i> ${repo.stargazers_count} stars</span>
+              <span class="tech"><i class="fas fa-code-branch"></i> ${repo.forks_count} forks</span>
+              ${languageHTML}
+              <span class="tech"><i class="fas fa-calendar-alt"></i> ${new Date(repo.updated_at).toLocaleDateString('id-ID')}</span>
+            </div>
+            <a href="${repo.html_url}" target="_blank" class="card-link">
+              <i class="fab fa-github"></i> Lihat Repository →
+            </a>
+          `;
+          
+          container.appendChild(card);
+        });
+        
+        if (repos.length < 3) {
+          const inviteCard = document.createElement('div');
+          inviteCard.className = 'card fade-up';
+          inviteCard.style.opacity = '0.9';
+          inviteCard.innerHTML = `
+            <div class="card-icon"><i class="fas fa-rocket"></i></div>
+            <h3>Ikuti Perkembangan Saya</h3>
+            <p>Masih banyak proyek menarik yang sedang saya kerjakan. Pantau terus GitHub saya untuk update terbaru!</p>
+            <div class="tech-stack">
+              <span class="tech"><i class="fab fa-github"></i> Coming Soon</span>
+            </div>
+            <a href="https://github.com/${GITHUB_USERNAME}" target="_blank" class="card-link">
+              Kunjungi Profil GitHub →
+            </a>
+          `;
+          container.appendChild(inviteCard);
+        }
+        
+        const newFadeItems = document.querySelectorAll('.fade-up:not(.visible)');
+        const newObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              newObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        newFadeItems.forEach(el => newObserver.observe(el));
+        
+      } catch (error) {
+        console.error('Error:', error);
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2.5rem; margin-bottom: 16px; display: block; color: #f59e0b;"></i>
+            <p>${error.message}</p>
+            <p style="margin-top: 12px;">
+              <a href="https://github.com/${GITHUB_USERNAME}" target="_blank" style="color: var(--accent);">
+                Kunjungi langsung profil GitHub →
+              </a>
+            </p>
+          </div>
+        `;
+      }
+    }
+    
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      });
+    }
+    
+    fetchGitHubRepos();
+    
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== '#') {
+          const target = document.querySelector(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+    
+    setTimeout(() => {
+      skillBars.forEach(bar => {
+        const rect = bar.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50) {
+          const target = bar.getAttribute('data-target');
+          if (target && !bar.classList.contains('animated')) {
+            bar.style.width = target + '%';
+            bar.classList.add('animated');
+          }
+        }
+      });
+      fadeItems.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 40) el.classList.add('visible');
+      });
+    }, 300);
+  })();
+</script>
+</body>
+</html>
